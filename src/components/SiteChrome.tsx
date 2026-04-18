@@ -31,8 +31,8 @@ export function SiteChrome() {
           <span className="text-[0.9375rem] font-semibold tracking-tight text-[#0F172A] sm:text-base">
             Live Workshop
           </span>
-          <ReserveButton size="md">
-            {'\uD83D\uDC49'} Reserve Seat
+          <ReserveButton size="md" className="max-w-[min(100vw-8rem,14rem)] text-[0.75rem] sm:max-w-none sm:text-[0.9375rem]">
+            Get My Seat Before It’s Full ({'\u20B9'}199)
           </ReserveButton>
         </div>
       </header>

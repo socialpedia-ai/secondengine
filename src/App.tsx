@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { Check, Clock, Users, Video } from 'lucide-react'
 import { FAQAccordion } from './components/FAQAccordion'
+import { WhatsAppProofMock } from './components/WhatsAppProofMock'
 import { GlassCard } from './components/GlassCard'
 import { PageBackground } from './components/PageBackground'
 import { Reveal } from './components/Reveal'
@@ -59,67 +60,111 @@ export default function App() {
         tone="base"
         className="flex min-h-[calc(100svh-3.5rem)] flex-col justify-center pt-24 pb-16 sm:pt-28 sm:pb-20"
       >
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <Reveal>
-            <motion.span
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="mb-6 inline-flex items-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-2 text-[0.8125rem] font-semibold leading-normal text-[#475569] shadow-sm sm:text-sm"
-            >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#22C55E]" />
-              Live workshop •{' '}
-              <strong className="font-bold text-[#0F172A]">{SEATS_TOTAL} seats</strong> •{' '}
-              <strong className="font-bold text-[#0F172A]">No recording</strong>
-            </motion.span>
-
-            <motion.h1
-              className="text-balance text-center text-[clamp(1.875rem,4.2vw+0.5rem,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#0F172A] sm:leading-[1.06]"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <span className="text-[#DC2626]">
-                ₹20–40 LPA engineers are not safe anymore.
-              </span>{' '}
-              Your salary is not a safety plan.{' '}
-              <span className="text-[#DC2626]">It’s a leash.</span>
-            </motion.h1>
-
-            <p className="mx-auto mt-6 max-w-xl text-pretty text-lg leading-[1.6] text-[#475569] sm:text-xl sm:leading-[1.55]">
-              For <strong className="font-bold text-[#0F172A]">8–12 year</strong> software
-              engineers: in the next{' '}
-              <strong className="font-bold text-[#0F172A]">60 days</strong>,{' '}
-              <strong className="font-bold text-[#0F172A]">know what to build</strong>,{' '}
-              <strong className="font-bold text-[#0F172A]">get a paying customer</strong>, and
-              run a <strong className="font-bold text-[#0F172A]">60-day plan</strong>—while
-              you keep your job.
-            </p>
-
-            <p className="mx-auto mt-5 max-w-lg text-base font-bold leading-snug text-[#EA580C] sm:text-lg">
-              <strong className="font-extrabold">Only {SEATS_TOTAL} seats.</strong> Once full,
-              registration closes.{' '}
-              <span className="font-semibold text-[#0F172A]">
-                {SEATS_LEFT} left right now.
-              </span>
-            </p>
-
-            <div className="mx-auto mt-8 flex w-full max-w-md flex-col items-center gap-2">
-              <ReserveButton
-                size="xl"
-                className="w-full max-w-md lg:w-auto lg:max-w-none"
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+            <Reveal>
+              <motion.span
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45 }}
+                className="mb-6 inline-flex items-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-2 text-[0.8125rem] font-semibold leading-normal text-[#475569] shadow-sm sm:text-sm"
               >
-                Secure My Seat for {'\u20B9'}199
-              </ReserveButton>
-              <p className="text-sm font-medium leading-normal text-[#475569]">
-                Instant access after payment
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#22C55E]" />
+                Live workshop •{' '}
+                <strong className="font-bold text-[#0F172A]">{SEATS_TOTAL} seats</strong> •{' '}
+                <strong className="font-bold text-[#0F172A]">No recording</strong>
+              </motion.span>
+
+              <motion.h1
+                className="text-balance text-center text-[clamp(1.875rem,4.2vw+0.5rem,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#0F172A] sm:leading-[1.06] lg:text-left"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <span className="block text-[#DC2626]">
+                  ₹20–40 LPA engineers are not safe anymore.
+                </span>
+                <span className="mt-1 block">
+                  Your salary is not a safety plan.{' '}
+                  <span className="text-[#DC2626]">It’s a leash.</span>
+                </span>
+              </motion.h1>
+
+              <div className="mx-auto mt-6 max-w-xl space-y-2 text-pretty text-lg leading-[1.55] text-[#475569] sm:text-xl lg:mx-0 lg:text-left">
+                <p>
+                  For <strong className="font-bold text-[#0F172A]">8–12 year</strong> software
+                  engineers.
+                </p>
+                <p>
+                  In the next <strong className="font-bold text-[#0F172A]">60 days</strong>:{' '}
+                  <strong className="font-bold text-[#0F172A]">know what to build</strong>,{' '}
+                  <strong className="font-bold text-[#0F172A]">get a paying customer</strong>, run
+                  a <strong className="font-bold text-[#0F172A]">60-day plan</strong>.
+                </p>
+                <p>While you keep your job.</p>
+              </div>
+
+              <div className="mx-auto mt-4 max-w-xl space-y-2 border-l-4 border-[#EA580C] pl-4 text-left text-[0.9375rem] leading-relaxed text-[#475569] sm:text-base lg:mx-0">
+                <p className="font-bold text-[#0F172A]">Built for 10+ year engineers</p>
+                <p>Generic startup content will bore you.</p>
+                <p>
+                  This speaks your language — systems thinking, risk models, validation.
+                </p>
+                <p>
+                  <strong className="text-[#0F172A]">No MBA jargon.</strong>{' '}
+                  <strong className="text-[#0F172A]">No hustle theatre.</strong>
+                </p>
+                <p>Practical path: employee → founder.</p>
+              </div>
+
+              <p className="mx-auto mt-5 max-w-lg text-base font-bold leading-snug text-[#EA580C] sm:text-lg lg:mx-0">
+                <strong className="font-extrabold">Only {SEATS_TOTAL} seats.</strong> Once
+                full, registration closes.{' '}
+                <span className="font-semibold text-[#0F172A]">
+                  {SEATS_LEFT} left right now.
+                </span>
               </p>
-              <p className="max-w-md text-sm font-semibold leading-snug text-[#EA580C]">
-                <strong className="font-bold">Live only.</strong> No recording. Not in the
-                room = you miss the system.
-              </p>
+
+              <div className="mx-auto mt-8 flex w-full max-w-md flex-col items-center gap-2 lg:mx-0 lg:items-start">
+                <p className="text-center text-xs font-medium text-[#64748B] lg:text-left">
+                  100+ paying users already using my system
+                </p>
+                <ReserveButton
+                  size="xl"
+                  className="w-full max-w-md lg:w-auto lg:max-w-none"
+                >
+                  Get My Seat Before It’s Full ({'\u20B9'}199)
+                </ReserveButton>
+                <p className="text-sm font-medium leading-normal text-[#475569]">
+                  Takes 30 seconds. Instant access after payment.
+                </p>
+                <p className="max-w-md text-sm font-semibold leading-snug text-[#EA580C] lg:text-left">
+                  <strong className="font-bold">Live only.</strong> No recording. Not in the
+                  room = you miss the system.
+                </p>
+              </div>
+            </Reveal>
+          </div>
+
+          <motion.div
+            className="mx-auto w-full max-w-[320px] sm:max-w-[380px] lg:mx-0 lg:max-w-none lg:justify-self-end"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xl shadow-slate-200/80 ring-1 ring-slate-100">
+              <img
+                src="/hero-host.png"
+                alt="Abdul Riyaz — live workshop host"
+                width={760}
+                height={950}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                className="aspect-[4/5] w-full object-cover object-[center_15%] sm:aspect-[3/4]"
+              />
             </div>
-          </Reveal>
+          </motion.div>
         </div>
       </SectionShell>
 
@@ -158,8 +203,29 @@ export default function App() {
             <p className="font-bold leading-snug text-[#DC2626] sm:text-xl">
               Senior people get cut too. Your “experience” is not a guarantee.
             </p>
+            <p className="font-bold leading-snug text-[#0F172A] sm:text-lg">
+              You’re not safe. You’re just not hit yet.
+            </p>
           </div>
         </motion.div>
+
+        <Reveal>
+          <GlassCard className="mx-auto mt-10 max-w-3xl border-[#E2E8F0] bg-white p-8 text-left sm:p-10">
+            <p className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[#EA580C]">
+              The mistake 90% of senior engineers make
+            </p>
+            <p className="mt-3 text-[0.9375rem] font-bold leading-snug text-[#0F172A] sm:text-lg">
+              You have the skills, the salary, the experience — and still you ship on{' '}
+              <em className="not-italic text-[#DC2626]">someone else’s</em> product roadmap.
+            </p>
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-[#475569] sm:text-base">
+              This workshop exposes the <strong className="text-[#0F172A]">exact mental trap</strong>{' '}
+              that keeps high performers stuck as employees for decades — and the{' '}
+              <strong className="text-[#0F172A]">one shift</strong> that breaks it.
+            </p>
+          </GlassCard>
+        </Reveal>
+
         <SectionCTA />
       </SectionShell>
 
@@ -189,6 +255,21 @@ export default function App() {
             </p>
           </div>
         </Reveal>
+
+        <Reveal>
+          <GlassCard className="mx-auto mt-10 max-w-3xl border-indigo-100 bg-gradient-to-br from-indigo-50/40 to-white p-8 text-left sm:p-10">
+            <p className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[#4F46E5]">
+              The mindset shift nobody talks about
+            </p>
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-[#475569] sm:text-base">
+              Every successful engineer-turned-founder made{' '}
+              <strong className="text-[#0F172A]">one internal shift</strong> before things
+              clicked. It’s not your idea, your savings, or your network. In 3 hours we{' '}
+              <strong className="text-[#0F172A]">name it</strong>, break it down, and show you
+              how to make it.
+            </p>
+          </GlassCard>
+        </Reveal>
       </SectionShell>
 
       {/* Solution + what they get */}
@@ -196,8 +277,57 @@ export default function App() {
         <Reveal>
           <h2 className={h2}>What changes after 3 live hours</h2>
         </Reveal>
+
         <Reveal>
-          <p className="mx-auto mt-6 max-w-2xl text-center text-[0.9375rem] leading-relaxed text-[#475569] sm:text-base">
+          <GlassCard className="mx-auto mt-8 max-w-3xl border-[#E2E8F0] bg-white p-6 text-left sm:p-8">
+            <p className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[#64748B]">
+              This is not a motivational talk
+            </p>
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#475569] sm:text-base">
+              No “believe in yourself” fluff. No overnight fairy tales. This is a{' '}
+              <strong className="text-[#0F172A]">raw breakdown</strong> of why engineers with{' '}
+              <strong className="text-[#0F172A]">10+ years</strong> make the{' '}
+              <strong className="text-[#DC2626]">worst</strong> — and the{' '}
+              <strong className="text-[#16A34A]">best</strong> — entrepreneurs. You leave
+              knowing <strong className="text-[#0F172A]">which one you are</strong> and what to
+              do about it.
+            </p>
+          </GlassCard>
+        </Reveal>
+
+        <Reveal>
+          <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 text-left sm:p-8">
+            <p className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[#0F172A]">
+              What you will discover in 3 hours
+            </p>
+            <ul className="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-[#475569] sm:text-base">
+              <li className="flex gap-2">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#EA580C]" />
+                <span>
+                  The <strong className="text-[#0F172A]">5 biggest mistakes</strong> engineers
+                  make when they try to start a business.
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#EA580C]" />
+                <span>
+                  Why your <strong className="text-[#0F172A]">engineering mindset</strong> can
+                  secretly work against you — and how to rewire it.
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#EA580C]" />
+                <span>
+                  <strong className="text-[#0F172A]">Engineer vs founder thinking</strong>, side
+                  by side — with real examples from someone who has been both.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-[0.9375rem] leading-relaxed text-[#475569] sm:text-base">
             You walk out knowing{' '}
             <strong className="font-bold text-[#0F172A]">what to build</strong>,{' '}
             <strong className="font-bold text-[#0F172A]">who to sell to first</strong>, and{' '}
@@ -275,8 +405,14 @@ export default function App() {
       <SectionShell tone="base" showDividerBefore>
         <Reveal>
           <h2 className={h2}>
-            Proof, not bio: <span className="text-[#EA580C]">I ship and sell.</span>
+            Your instructor has done what you want to do
           </h2>
+        </Reveal>
+        <Reveal>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-[0.9375rem] leading-relaxed text-[#475569] sm:text-base">
+            <strong className="text-[#0F172A]">Proof, not bio:</strong> I ship and I sell — the
+            same stack you’re trying to build on nights and weekends.
+          </p>
         </Reveal>
         <Reveal>
           <motion.div
@@ -339,8 +475,12 @@ export default function App() {
                     </span>
                   </li>
                 </ul>
-                <p className="mt-8 text-[0.9375rem] font-bold leading-snug text-[#0F172A] sm:text-lg sm:leading-snug">
-                  Same frameworks I use when I need revenue proof — fast.
+                <p className="mt-8 text-[0.9375rem] leading-relaxed text-[#475569] sm:text-base">
+                  I <strong className="text-[#0F172A]">failed twice</strong>, named what was
+                  broken, fixed it, and turned it into a{' '}
+                  <strong className="text-[#0F172A]">repeatable system</strong>. That system is
+                  what this live workshop is —{' '}
+                  <strong className="text-[#0F172A]">compressed into 3 hours for ₹199.</strong>
                 </p>
               </div>
             </div>
@@ -348,21 +488,7 @@ export default function App() {
         </Reveal>
 
         <Reveal>
-          <div
-            className="mx-auto mt-10 max-w-3xl rounded-2xl border-2 border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-8 text-center sm:p-10"
-            role="note"
-          >
-            <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#64748B]">
-              Proof slot
-            </p>
-            <p className="mt-3 text-base font-bold text-[#0F172A] sm:text-lg">
-              [Insert testimonial / screenshot / user result]
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
-              Drop a quote, payment screenshot, or metric here — keep it specific (name +
-              outcome).
-            </p>
-          </div>
+          <WhatsAppProofMock />
         </Reveal>
       </SectionShell>
 
@@ -457,17 +583,19 @@ export default function App() {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-emerald-50/50 via-transparent to-indigo-50/40" />
             <div className="relative flex flex-col items-center gap-4">
               <p className="text-xl font-extrabold leading-tight tracking-tight text-[#0F172A] sm:text-2xl">
-                Pick your seat now—
-                <span className="text-[#DC2626]">or keep pretending you’re safe.</span>
+                <span className="block">Pick your seat now—</span>
+                <span className="mt-1 block text-[#DC2626]">
+                  or wait until your job forces you to.
+                </span>
               </p>
               <ReserveButton
                 size="xl"
                 className="mt-2 w-full max-w-md sm:w-auto sm:max-w-none"
               >
-                Secure My Seat for {'\u20B9'}199
+                Get My Seat Before It’s Full ({'\u20B9'}199)
               </ReserveButton>
               <p className="text-sm font-medium text-[#475569]">
-                Instant access after payment
+                Takes 30 seconds. Instant access after payment.
               </p>
               <p className="text-sm font-semibold leading-snug text-[#EA580C]">
                 <strong className="font-bold">{SEATS_TOTAL} seats max.</strong> Live only.{' '}
