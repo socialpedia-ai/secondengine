@@ -4,20 +4,24 @@ import { useState } from 'react'
 
 const faqs = [
   {
-    q: 'Do I need startup experience?',
-    a: 'No. You need willingness to execute.',
+    q: 'Will I get a recording?',
+    a: 'No. Live-only. If you need replay comfort, skip this.',
   },
   {
-    q: 'Will I get recording?',
-    a: 'No. This is live-only to ensure serious participation.',
+    q: 'I’m strong technically, but I’ve never sold anything. Is this for me?',
+    a: 'Yes—if you’re willing to talk to people and ask for money. This is built for 8–12 year engineers who feel the job-risk pressure.',
   },
   {
-    q: 'Is this for beginners?',
-    a: 'No. This is for engineers with experience who want real execution.',
+    q: 'Will you get me customers?',
+    a: 'No. You get the system and the plan. You run the outreach.',
   },
   {
-    q: 'Will I get customers after this?',
-    a: "You'll get a clear system to get them. Execution is on you.",
+    q: 'What if I can’t attend live?',
+    a: 'Don’t buy. This is for people who show up.',
+  },
+  {
+    q: 'Why only ₹199?',
+    a: 'Low friction, high seriousness. It filters tourists without robbing you.',
   },
 ]
 
