@@ -23,7 +23,7 @@ export function SectionCTA({ size = 'lg', className = '' }: Props) {
         size={size}
         className="w-full max-w-md sm:w-auto sm:max-w-none"
       >
-        Secure My Seat for {'\u20B9'}199
+        Get My Seat Before It’s Full ({'\u20B9'}199)
       </ReserveButton>
       <p className="text-sm font-medium leading-normal text-[#475569]">
         Instant access after payment

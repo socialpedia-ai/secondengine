@@ -81,30 +81,41 @@ export default function App() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span className="text-[#DC2626]">
+                <span className="block text-[#DC2626]">
                   ₹20–40 LPA engineers are not safe anymore.
-                </span>{' '}
-                Your salary is not a safety plan.{' '}
-                <span className="text-[#DC2626]">It’s a leash.</span>
+                </span>
+                <span className="mt-1 block">
+                  Your salary is not a safety plan.{' '}
+                  <span className="text-[#DC2626]">It’s a leash.</span>
+                </span>
               </motion.h1>
 
-              <p className="mx-auto mt-6 max-w-xl text-pretty text-lg leading-[1.6] text-[#475569] sm:text-xl sm:leading-[1.55] lg:mx-0">
-                For <strong className="font-bold text-[#0F172A]">8–12 year</strong> software
-                engineers: in the next{' '}
-                <strong className="font-bold text-[#0F172A]">60 days</strong>,{' '}
-                <strong className="font-bold text-[#0F172A]">know what to build</strong>,{' '}
-                <strong className="font-bold text-[#0F172A]">get a paying customer</strong>,
-                and run a <strong className="font-bold text-[#0F172A]">60-day plan</strong>
-                —while you keep your job.
-              </p>
+              <div className="mx-auto mt-6 max-w-xl space-y-2 text-pretty text-lg leading-[1.55] text-[#475569] sm:text-xl lg:mx-0 lg:text-left">
+                <p>
+                  For <strong className="font-bold text-[#0F172A]">8–12 year</strong> software
+                  engineers.
+                </p>
+                <p>
+                  In the next <strong className="font-bold text-[#0F172A]">60 days</strong>:{' '}
+                  <strong className="font-bold text-[#0F172A]">know what to build</strong>,{' '}
+                  <strong className="font-bold text-[#0F172A]">get a paying customer</strong>, run
+                  a <strong className="font-bold text-[#0F172A]">60-day plan</strong>.
+                </p>
+                <p>While you keep your job.</p>
+              </div>
 
-              <p className="mx-auto mt-4 max-w-xl border-l-4 border-[#EA580C] pl-4 text-left text-[0.9375rem] leading-relaxed text-[#475569] sm:text-base lg:mx-0">
-                <strong className="font-bold text-[#0F172A]">Built for 10+ year engineers:</strong>{' '}
-                generic startup content will bore you. This speaks your language — systems
-                thinking, risk models, validation. <strong className="text-[#0F172A]">No MBA jargon.</strong>{' '}
-                <strong className="text-[#0F172A]">No hustle theatre.</strong> Practical path
-                from employee to founder.
-              </p>
+              <div className="mx-auto mt-4 max-w-xl space-y-2 border-l-4 border-[#EA580C] pl-4 text-left text-[0.9375rem] leading-relaxed text-[#475569] sm:text-base lg:mx-0">
+                <p className="font-bold text-[#0F172A]">Built for 10+ year engineers</p>
+                <p>Generic startup content will bore you.</p>
+                <p>
+                  This speaks your language — systems thinking, risk models, validation.
+                </p>
+                <p>
+                  <strong className="text-[#0F172A]">No MBA jargon.</strong>{' '}
+                  <strong className="text-[#0F172A]">No hustle theatre.</strong>
+                </p>
+                <p>Practical path: employee → founder.</p>
+              </div>
 
               <p className="mx-auto mt-5 max-w-lg text-base font-bold leading-snug text-[#EA580C] sm:text-lg lg:mx-0">
                 <strong className="font-extrabold">Only {SEATS_TOTAL} seats.</strong> Once
@@ -115,14 +126,17 @@ export default function App() {
               </p>
 
               <div className="mx-auto mt-8 flex w-full max-w-md flex-col items-center gap-2 lg:mx-0 lg:items-start">
+                <p className="text-center text-xs font-medium text-[#64748B] lg:text-left">
+                  100+ paying users already using my system
+                </p>
                 <ReserveButton
                   size="xl"
                   className="w-full max-w-md lg:w-auto lg:max-w-none"
                 >
-                  Secure My Seat for {'\u20B9'}199
+                  Get My Seat Before It’s Full ({'\u20B9'}199)
                 </ReserveButton>
                 <p className="text-sm font-medium leading-normal text-[#475569]">
-                  Instant access after payment
+                  Takes 30 seconds. Instant access after payment.
                 </p>
                 <p className="max-w-md text-sm font-semibold leading-snug text-[#EA580C] lg:text-left">
                   <strong className="font-bold">Live only.</strong> No recording. Not in the
@@ -188,6 +202,9 @@ export default function App() {
             </p>
             <p className="font-bold leading-snug text-[#DC2626] sm:text-xl">
               Senior people get cut too. Your “experience” is not a guarantee.
+            </p>
+            <p className="font-bold leading-snug text-[#0F172A] sm:text-lg">
+              You’re not safe. You’re just not hit yet.
             </p>
           </div>
         </motion.div>
@@ -566,17 +583,19 @@ export default function App() {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-emerald-50/50 via-transparent to-indigo-50/40" />
             <div className="relative flex flex-col items-center gap-4">
               <p className="text-xl font-extrabold leading-tight tracking-tight text-[#0F172A] sm:text-2xl">
-                Pick your seat now—
-                <span className="text-[#DC2626]">or keep pretending you’re safe.</span>
+                <span className="block">Pick your seat now—</span>
+                <span className="mt-1 block text-[#DC2626]">
+                  or wait until your job forces you to.
+                </span>
               </p>
               <ReserveButton
                 size="xl"
                 className="mt-2 w-full max-w-md sm:w-auto sm:max-w-none"
               >
-                Secure My Seat for {'\u20B9'}199
+                Get My Seat Before It’s Full ({'\u20B9'}199)
               </ReserveButton>
               <p className="text-sm font-medium text-[#475569]">
-                Instant access after payment
+                Takes 30 seconds. Instant access after payment.
               </p>
               <p className="text-sm font-semibold leading-snug text-[#EA580C]">
                 <strong className="font-bold">{SEATS_TOTAL} seats max.</strong> Live only.{' '}

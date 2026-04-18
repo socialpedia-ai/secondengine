@@ -1,10 +1,11 @@
-import { motion } from 'framer-motion'
+import { CHECKOUT_URL } from '../constants'
 
 type Props = {
   children: React.ReactNode
   size?: 'md' | 'lg' | 'xl'
   className?: string
-  onClick?: () => void
+  /** Defaults to Razorpay checkout */
+  href?: string
 }
 
 const sizeClasses = {
@@ -17,37 +18,29 @@ export function ReserveButton({
   children,
   size = 'lg',
   className = '',
-  onClick,
+  href = CHECKOUT_URL,
 }: Props) {
-  const scrollToReserve = () => {
-    document.getElementById('reserve-anchor')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center',
-    })
-  }
-
   return (
-    <motion.button
-      type="button"
-      onClick={onClick ?? scrollToReserve}
-      whileHover={{
-        scale: 1.02,
-        y: -2,
-        boxShadow:
-          '0 16px 32px -8px rgba(34, 197, 94, 0.45), 0 0 0 1px rgba(34, 197, 94, 0.2)',
-      }}
-      whileTap={{ scale: 0.99 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+    <a
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank"
       className={[
-        'relative inline-flex w-auto max-w-none shrink-0 items-center justify-center gap-2 rounded-2xl font-semibold tracking-tight text-[#052e16]',
+        'relative inline-flex w-auto max-w-none shrink-0 items-center justify-center gap-2 rounded-2xl text-balance font-semibold tracking-tight text-[#052e16] whitespace-normal',
         'bg-[#22C55E] shadow-md shadow-emerald-500/25',
         'ring-2 ring-[#22C55E]/30 ring-offset-2 ring-offset-[#F8FAFC]',
+        'transition-[transform,box-shadow] duration-200 ease-out',
+        'hover:scale-[1.02] hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-8px_rgba(34,197,94,0.45),0_0_0_1px_rgba(34,197,94,0.2)]',
+        'active:scale-[0.99]',
         sizeClasses[size],
         className,
       ].join(' ')}
     >
-      <span className="absolute inset-0 rounded-2xl bg-gradient-to-b from-white/30 to-transparent opacity-50" />
-      <span className="relative">{children}</span>
-    </motion.button>
+      <span
+        className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-white/30 to-transparent opacity-50"
+        aria-hidden
+      />
+      <span className="pointer-events-none relative z-[1]">{children}</span>
+    </a>
   )
 }
